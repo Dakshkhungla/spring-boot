@@ -211,8 +211,9 @@ public abstract class DockerComposeConnectionDetailsFactory<D extends Connection
 			if (keyStoreDetails == null && trustStoreDetails == null) {
 				return null;
 			}
-			SslBundleKey key = SslBundleKey.of(service.labels().get("org.springframework.boot.sslbundle.pem.key.alias"),
-					service.labels().get("org.springframework.boot.sslbundle.pem.key.password"));
+			SslBundleKey key = SslBundleKey.of(
+					service.labels().get("org.springframework.boot.sslbundle.pem.key.password"),
+					service.labels().get("org.springframework.boot.sslbundle.pem.key.alias"));
 			SslOptions options = createSslOptions(
 					service.labels().get("org.springframework.boot.sslbundle.pem.options.ciphers"),
 					service.labels().get("org.springframework.boot.sslbundle.pem.options.enabled-protocols"));

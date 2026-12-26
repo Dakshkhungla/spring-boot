@@ -33,13 +33,27 @@ class DockerComposeConnectionDetailsFactorySslBundleTests {
 	}
 
 	@Test
-	void sslBundleUsesKeyPasswordAndKeyAliasLabels() {
+	void jksBundleUsesKeyPasswordAndKeyAliasLabels() {
 		this.labels.put("org.springframework.boot.sslbundle.jks.keystore.location", "classpath:keystore.jks");
 		this.labels.put("org.springframework.boot.sslbundle.jks.key.alias", "test-alias");
 		this.labels.put("org.springframework.boot.sslbundle.jks.key.password", "test-password");
 		SslBundle bundle = new TestConnectionDetails(this.service).getSslBundle(this.service);
 		assertThat(bundle).isNotNull();
 		assertThat(bundle.getKey().getAlias()).isEqualTo("test-alias");
+		assertThat(bundle.getKey().getPassword()).isEqualTo("test-password");
+	}
+
+	@Test
+	void pemBundleUsesKeyPasswordAndKeyAliasLabels() {
+		this.labels.put("org.springframework.boot.sslbundle.pem.keystore.certificate",
+				"classpath:ssl/test-certificate.pem");
+		this.labels.put("org.springframework.boot.sslbundle.pem.keystore.private-key",
+				"classpath:ssl/test-private-key.pem");
+		this.labels.put("org.springframework.boot.sslbundle.pem.key.alias", "pem-alias");
+		this.labels.put("org.springframework.boot.sslbundle.pem.key.password", "test-password");
+		SslBundle bundle = new TestConnectionDetails(this.service).getSslBundle(this.service);
+		assertThat(bundle).isNotNull();
+		assertThat(bundle.getKey().getAlias()).isEqualTo("pem-alias");
 		assertThat(bundle.getKey().getPassword()).isEqualTo("test-password");
 	}
 
